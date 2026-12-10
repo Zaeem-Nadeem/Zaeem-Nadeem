@@ -7,18 +7,14 @@
   <a href="https://github.com/Zaeem-Nadeem?tab=repositories"><img src="img/btn-repos.svg" height="40" alt="Repositories"></a>
 </p>
 
+<a href="https://www.chatley.ai"><img src="img/chatley.svg" width="100%" alt="Now at ForthLogic AI building Chatley.ai: white-label reseller system, Jobber and Zendesk integrations, OpenAI and Gemini call intelligence, affiliate and partner program."></a>
+
 <img src="img/impact.svg" width="100%" alt="Shipped impact: 60% shorter deploy cycle, 30% faster API responses, 40% fewer slow MongoDB queries, 98% less video production time.">
 
-<img src="img/agent.svg" width="100%" alt="Agent run introducing Zaeem: full stack developer at ForthLogic AI shipping Chatley.ai, builds AI agents, tool calling and RAG pipelines, looking for a remote full-time SaaS or AI role.">
+<img src="img/founder.svg" width="100%" alt="Founder builds, private: Zaamin, order rescue SaaS over WhatsApp and AI voice calls. Pakka, a sports app for Pakistan.">
 
-<p>
-  <a href="https://virtual-try-on-fyp.vercel.app"><img src="img/proj-fitviz.svg" width="32.6%" alt="FitViz: AR glasses try-on in the browser"></a>
-  <a href="https://ai-video-generator-nu.vercel.app"><img src="img/proj-videogen.svg" width="32.6%" alt="VideoGen: AI text-to-video for real estate"></a>
-  <a href="https://github.com/Zaeem-Nadeem/youtube-backend"><img src="img/proj-youtube.svg" width="32.6%" alt="YouTube Backend: REST API with JWT and threaded comments"></a>
-</p>
-
-<img src="img/work.svg" width="100%" alt="Work: ForthLogic AI, SparkoSol, NFC IET Multan">
+<img src="img/agent.svg" width="100%" alt="Agent run introducing Zaeem: full stack developer at ForthLogic AI building Chatley.ai, looking for a remote full-time SaaS or AI role.">
 
 <img src="img/stack.svg" width="100%" alt="Stack and certifications">
 
-<p align="center"><sub>Cards drawn with <code>draw.py</code> · edit the text there and rerun · <a href="https://zaeemforge-chi.vercel.app/">zaeemforge-chi.vercel.app</a></sub></p>
+<p align="center"><sub>Cards drawn with <code>draw.py</code> · most of my work lives in private repos at ForthLogic · <a href="https://zaeemforge-chi.vercel.app/">portfolio</a></sub></p>

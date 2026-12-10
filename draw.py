@@ -115,12 +115,12 @@ L = [('cmd', '$', 'agent run "introduce zaeem"', ''),
      ('tool', '↳', 'fetch_github("Zaeem-Nadeem")', 'ok · 118ms'),
      ('tool', '↳', 'retrieve(query="what does he ship", top_k=4)', '4 chunks'),
      ('gap', '', '', ''),
-     ('out', '→', 'Full stack developer at ForthLogic AI, shipping Chatley.ai to US clients.', ''),
-     ('out', '→', 'Builds AI agents, tool calling and RAG pipelines on OpenAI + Gemini.', ''),
-     ('out', '→', 'Lately: a white-label, multi-tenant reseller platform with custom domains.', ''),
+     ('out', '→', 'Full stack developer at ForthLogic AI, building Chatley.ai (AI voice agents).', ''),
+     ('out', '→', 'Ships platform, integrations and AI features end to end, Node to React.', ''),
+     ('out', '→', 'Lately: white-label reseller system, Jobber + Zendesk integrations.', ''),
      ('out', '→', 'Looking for: a remote, full-time SaaS or AI role.', ''),
      ('gap', '', '', ''),
-     ('done', '✓', 'done in 1.3s · 3 tool calls · 0 hallucinations', '')]
+     ('done', '✓', 'done in 1.3s · 3 tool calls · ready to talk', '')]
 W, y, rows = 1200, 112, []
 step = 0
 for kind, p, t, note in L:
@@ -143,52 +143,64 @@ save('agent', head(W, H, 'Agent run introducing Zaeem: full stack developer at F
 {''.join(rows)}
 </svg>''')
 
-# ---------- projects ----------
-PROJ = [('fitviz', 'AR · COMPUTER VISION', 'FitViz', ['Glasses try-on that runs in the browser.', 'TensorFlow.js + MediaPipe face landmarks', 'with a real-time 3D render pipeline.'],
-         [('30', 'FPS'), ('<100', 'ms latency'), ('90%', 'landmarks')], 'live demo ↗'),
-        ('videogen', 'GENERATIVE VIDEO · GEMINI VEO', 'VideoGen', ['Property descriptions in, 60-second', 'marketing videos out. Firebase and', 'WebSockets stream each job live.'],
-         [('60s', 'videos'), ('<5', 'min each'), ('−98%', 'prod. time')], 'live demo ↗'),
-        ('youtube', 'BACKEND · NODE + MONGODB', 'YouTube Backend', ['REST API for video metadata, JWT auth', 'and threaded comments. Load tested', 'with Artillery.'],
-         [('200', 'concurrent'), ('JWT', 'auth'), ('REST', 'API')], 'source ↗')]
-W, H = 392, 300
-for i, (name, tag, title, desc, stats, cta) in enumerate(PROJ):
-    s = [f'<text x="26" y="44" class="m fade" font-size="11.5" letter-spacing="1.2" fill="{ACC}">{esc(tag)}</text>',
-         f'<text x="26" y="84" class="s up" font-size="30" font-weight="700" letter-spacing="-.8" fill="{TXT}" {d(.1)}>{esc(title)}</text>']
+# ---------- Chatley.ai (main work) ----------
+WORK = [('PLATFORM', 'White-label reseller system', ['Agencies resell Chatley under their own brand,', 'domain and prices. Single-DB multi-tenant.'], ['multi-tenant', 'custom domains', 'MongoDB']),
+        ('INTEGRATIONS', 'CRM + helpdesk integrations', ['Mid-call, agents look up callers and create', 'customers in Jobber. Calls become Zendesk tickets.'], ['OAuth 2.0', 'webhooks', 'Jobber', 'Zendesk']),
+        ('AI', 'Call intelligence', ['OpenAI + Gemini features on every call:', 'summaries and insights used by live customers.'], ['OpenAI', 'Gemini', 'tool calling']),
+        ('GROWTH', 'Affiliate + partner program', ['Referral tracking, a commission ledger and', 'admin tooling for the partner program.'], ['ledger', 'cron jobs', 'admin UI'])]
+W, tw2, th, gap = 1200, 544, 178, 16
+cta = 'chatley.ai ↗'; cw_ = tw(cta, 14, 'JB') + 32
+parts = [f'<text x="48" y="54" class="m fade" font-size="12.5" letter-spacing="1.4" fill="{ACC}">NOW · FORTHLOGIC AI · FULL STACK DEVELOPER · 06/2025 – NOW</text>',
+         f'<text x="48" y="100" class="s up" font-size="38" font-weight="700" letter-spacing="-1.2" fill="{TXT}" {d(.1)}>Building Chatley.ai</text>',
+         f'<text x="48" y="134" class="s up" font-size="19" fill="#b8c0c8" {d(.2)}>AI voice agents that answer business calls 24/7, book the job and send urgent calls to the team.</text>',
+         f'<g class="fade" {d(.5)}><rect x="{W - 48 - cw_:.0f}" y="64" width="{cw_:.0f}" height="38" rx="12" fill="{ACC}"/><text x="{W - 48 - cw_ + 16:.0f}" y="88" class="m" font-size="14" font-weight="700" fill="{INK}">{cta}</text></g>']
+for i, (tag, title, desc, tags) in enumerate(WORK):
+    x = 48 + (i % 2) * (tw2 + gap); y = 166 + (i // 2) * (th + gap)
+    g = [f'<rect x="{x}" y="{y}" width="{tw2}" height="{th}" rx="16" fill="#121820" stroke="{LINE}"/>',
+         f'<text x="{x + 24}" y="{y + 34}" class="m" font-size="11.5" letter-spacing="1.2" fill="{ACC}">{tag}</text>',
+         f'<text x="{x + 24}" y="{y + 66}" class="s" font-size="23" font-weight="700" letter-spacing="-.5" fill="{TXT}">{esc(title)}</text>']
     for j, line in enumerate(desc):
-        s.append(f'<text x="26" y="{116 + j * 22}" class="s up" font-size="15" fill="#b8c0c8" {d(.18)}>{esc(line)}</text>')
-    for j, (v, k) in enumerate(stats):
-        sx = 26 + j * 116
-        s.append(f'<g class="up" {d(.3 + j * .08)}><rect x="{sx}" y="194" width="106" height="56" rx="12" fill="#141a21" stroke="{LINE}"/>'
-                 f'<text x="{sx + 14}" y="222" class="s" font-size="21" font-weight="700" fill="{TXT}">{esc(v)}</text>'
-                 f'<text x="{sx + 14}" y="240" class="m" font-size="11" fill="{MUT}">{esc(k)}</text></g>')
-    s.append(f'<text x="{W - 26}" y="278" class="m fade" font-size="13" font-weight="700" fill="{ACC}" text-anchor="end" {d(.6)}>{esc(cta)}</text>')
-    save(f'proj-{name}', head(W, H, f'{title}: {" ".join(desc)}') + card(W, H) + ''.join(s) + '\n</svg>')
+        g.append(f'<text x="{x + 24}" y="{y + 96 + j * 22}" class="s" font-size="15.5" fill="#b8c0c8">{esc(line)}</text>')
+    cx = x + 24
+    for t in tags:
+        w_ = tw(t, 12, 'JB') + 20
+        g.append(f'<rect x="{cx:.0f}" y="{y + th - 44}" width="{w_:.0f}" height="26" rx="13" fill="#0f1419" stroke="#2a323c"/><text x="{cx + 10:.0f}" y="{y + th - 27}" class="m" font-size="12" fill="#c9d0d6">{esc(t)}</text>')
+        cx += w_ + 6
+    parts.append(f'<g class="up" {d(.25 + i * .1)}>' + ''.join(g) + '</g>')
+y = 166 + 2 * (th + gap) + 18
+parts.append(f'<text x="48" y="{y}" class="m fade" font-size="13.5" fill="{DIM}" {d(.8)}>also: CI/CD on GitHub Actions with Jest gates  ·  MongoDB Atlas tuning  ·  API performance</text>')
+H = y + 34
+save('chatley', head(W, H, 'Now at ForthLogic AI building Chatley.ai, AI voice agents for business calls: white-label reseller system, Jobber and Zendesk integrations, OpenAI and Gemini call intelligence, affiliate and partner program.') + card(W, H) + ''.join(parts) + '\n</svg>')
 
-# ---------- work timeline ----------
-JOBS = [('ForthLogic AI', 'Full Stack Developer', '06/2025 – now', True, 'Chatley.ai · revenue intelligence SaaS for US clients',
-         ['Architected a white-label reseller system: single-DB multi-tenant, custom domains',
-          'Shipped OpenAI + Gemini call intelligence features used by live customers',
-          'Built end-to-end CI/CD on GitHub Actions with Jest gates and Render deploys',
-          'Redesigned MongoDB Atlas schemas and removed N+1 queries']),
-        ('SparkoSol', 'Web Development Intern', '05/2025 – 06/2025', False, '',
-         ['Built MERN features and reusable React UI in an Agile team']),
-        ('NFC IET, Multan', 'BS Software Engineering', '2021 – 2025', False, 'GPA 3.44 / 4.0', [])]
-W, y, parts, nodes = 1200, 116, [heading(48, 62, 'Work', 'where the numbers come from', .05)], []
-for i, (org, role, when, now, sub, bullets) in enumerate(JOBS):
-    dl = .15 + i * .2
-    nodes.append(y - 7)
-    g = [f'<circle cx="62" cy="{y - 7}" r="{8 if now else 6}" fill="{ACC if now else CARD}" stroke="{ACC if now else "#3a434e"}" stroke-width="3"/>' + (f'<circle cx="62" cy="{y - 7}" r="8" fill="{ACC}" class="pulse"/>' if now else ''),
-         f'<text x="96" y="{y}" class="s" font-size="23" font-weight="700" fill="{TXT}">{esc(org)}<tspan font-weight="400" fill="{MUT}" dx="12">{esc(role)}</tspan></text>',
-         f'<text x="{W - 48}" y="{y}" class="m" font-size="14" fill="{ACC if now else DIM}" text-anchor="end">{esc(when)}</text>']
-    y += 28
-    if sub: g.append(f'<text x="96" y="{y}" class="m" font-size="13.5" fill="{DIM}">{esc(sub)}</text>'); y += 30
-    for b in bullets:
-        g.append(f'<text x="96" y="{y}" class="m" font-size="15" fill="{ACC}">›</text><text x="118" y="{y}" class="s" font-size="17" fill="#d3d9de">{esc(b)}</text>'); y += 30
-    parts.append(f'<g class="up" {d(dl)}>' + ''.join(g) + '</g>')
-    y += 34
-H = y - 10
-parts.insert(1, f'<line x1="62" y1="{nodes[0]}" x2="62" y2="{nodes[-1]}" stroke="#2a323c" stroke-width="2" stroke-dasharray="4 6"/>')
-save('work', head(W, H, 'Work: ForthLogic AI, Full Stack Developer, 06/2025 to now. SparkoSol, Web Development Intern. NFC IET Multan, BS Software Engineering, GPA 3.44.') + card(W, H) + ''.join(parts) + '\n</svg>')
+# ---------- founder builds (private repos, no links) ----------
+FB = [('COMMERCE · AI VOICE + WHATSAPP', 'Zaamin', 'Every order, guaranteed to the door.',
+       ['Multi-tenant SaaS for online stores. Rescues failed', 'cash-on-delivery orders over WhatsApp, AI voice', 'calls and SMS, books the fix with the courier and', 'shows the merchant every rupee it saved.'],
+       ['TypeScript monorepo', 'Postgres', 'Redis queues', 'Python voice agent', 'AWS + Terraform']),
+      ('SPORTS · PAKISTAN', 'Pakka', 'Your weekly game happens, and nobody fronts the money.',
+       ['Sports app for Pakistan. Captains run a weekly', 'game, players tap IN or OUT from a WhatsApp link,', 'subs fill empty spots and venues get a booking', 'desk. Urdu and English.'],
+       ['mobile + web', 'H3 geo matching', 'WhatsApp flows', 'Urdu RTL', '60-screen design system'])]
+W, tw2, th, gap = 1200, 544, 300, 16
+parts = [heading(48, 62, 'Founder builds', 'nights and weekends · private repos', .05)]
+for i, (tag, title, line, desc, tags) in enumerate(FB):
+    x, y = 48 + i * (tw2 + gap), 92
+    pill = 'private · building'; pw_ = tw(pill, 11.5, 'JB') + 34
+    g = [f'<rect x="{x}" y="{y}" width="{tw2}" height="{th}" rx="16" fill="#121820" stroke="{LINE}"/>',
+         f'<text x="{x + 24}" y="{y + 36}" class="m" font-size="11.5" letter-spacing="1.2" fill="{ACC}">{tag}</text>',
+         f'<rect x="{x + tw2 - 24 - pw_:.0f}" y="{y + 20}" width="{pw_:.0f}" height="24" rx="12" fill="#1a1f27" stroke="#2a323c"/><circle cx="{x + tw2 - 24 - pw_ + 14:.0f}" cy="{y + 32}" r="3.5" fill="#ffd166"/>'
+         f'<text x="{x + tw2 - 24 - pw_ + 24:.0f}" y="{y + 36}" class="m" font-size="11.5" fill="{MUT}">{pill}</text>',
+         f'<text x="{x + 24}" y="{y + 78}" class="s" font-size="32" font-weight="700" letter-spacing="-1" fill="{TXT}">{title}</text>',
+         f'<text x="{x + 24}" y="{y + 106}" class="s" font-size="16" font-style="italic" fill="{ACC}">{esc(line)}</text>']
+    for j, l in enumerate(desc):
+        g.append(f'<text x="{x + 24}" y="{y + 140 + j * 23}" class="s" font-size="15.5" fill="#b8c0c8">{esc(l)}</text>')
+    cx, cy = x + 24, y + th - 74
+    for t in tags:
+        w_ = tw(t, 12, 'JB') + 20
+        if cx + w_ > x + tw2 - 24: cx, cy = x + 24, cy + 32
+        g.append(f'<rect x="{cx:.0f}" y="{cy}" width="{w_:.0f}" height="26" rx="13" fill="#0f1419" stroke="#2a323c"/><text x="{cx + 10:.0f}" y="{cy + 17}" class="m" font-size="12" fill="#c9d0d6">{esc(t)}</text>')
+        cx += w_ + 6
+    parts.append(f'<g class="up" {d(.15 + i * .12)}>' + ''.join(g) + '</g>')
+H = 92 + th + 40
+save('founder', head(W, H, 'Founder builds, private: Zaamin, multi-tenant SaaS that rescues failed cash-on-delivery orders over WhatsApp, AI voice calls and SMS. Pakka, a sports app for Pakistan where captains run weekly games and players tap in from WhatsApp.') + card(W, H) + ''.join(parts) + '\n</svg>')
 
 # ---------- stack ----------
 STACK = [('frontend', ['React', 'Next.js', 'TypeScript', 'Redux Toolkit', 'Tailwind CSS', 'Three.js']),
