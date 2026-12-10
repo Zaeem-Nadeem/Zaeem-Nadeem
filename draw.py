@@ -156,7 +156,7 @@ def build(theme):
     W, H, L = 1200, 330, 64
     s = [M(L, 64, 'Measured in production', 15, c['acc_mut'], cls='in')]
     big = [('60', '%', 'shorter deploy cycle', 'CI/CD pipeline with Jest test gates')]
-    small = [('30', '%', 'faster API responses', 'across 15+ Express endpoints'),
+    small = [('30', '%', 'faster API responses', '15+ Express endpoints'),
              ('40', '%', 'fewer slow queries', 'MongoDB schemas redesigned'),
              ('98', '%', 'less video production time', '4 hours down to under 5 min')]
     n, u, a, b = big[0]
