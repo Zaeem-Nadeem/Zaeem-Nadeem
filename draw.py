@@ -86,6 +86,15 @@ def portrait(w, h):
     return 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode()
 
 PORTRAIT = portrait(420, 560)
+
+def screenshot(path, w, crop_h):
+    im = Image.open(path).convert('RGB')
+    im = im.crop((0, 0, im.width, int(im.width * crop_h / w)))
+    im = im.resize((w * 2, crop_h * 2), Image.LANCZOS)
+    b = io.BytesIO(); im.save(b, 'JPEG', quality=85, optimize=True)
+    return 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode()
+
+FUDII = screenshot('assets/fudii-home.webp', 300, 490)  # real app screen from fudii.ai
 OUT = {}
 
 def build(theme):
@@ -151,6 +160,23 @@ def build(theme):
     s.append(M(L, yb, 'Also: CI/CD with Jest gates, 90%+ test coverage on critical modules, MongoDB Atlas tuning.', 16, mut, cls='in', extra=dl(.8)))
     H = yb + 46
     OUT['chatley' + sfx] = head(W, H, 'Building Chatley.ai at TribeFlow AI / ForthLogic AI: white-label platform, Jobber and Zendesk integrations, OpenAI and Gemini call intelligence, partner program.', bg) + ''.join(s) + '\n</svg>'
+
+    # ---------- Füdii: second shipped product, real app screenshot on the right ----------
+    W, H, L = 1200, 530, 64
+    sx, sw = W - 64 - 300, 300
+    s = [T(L, 100, f'Shipped <tspan fill="{acc}">Füdii</tspan> to Google Play.', 46, ink, 100, 700, cls='in', extra='letter-spacing="-1.2"')]
+    lines = wrap('An AI food tracker, also built at TribeFlow AI / ForthLogic AI. Snap a plate, scan a barcode or say what you ate, and get calories and protein back. A GLP-1 mode is next.', 21, sx - L - 70)
+    for j, l in enumerate(lines): s.append(T(L, 150 + j * 31, esc(l), 21, mut, cls='in', extra=dl(.1)))
+    y = 150 + len(lines) * 31 + 34
+    s.append(f'<rect x="{L}" y="{y}" width="{sx - L - 70}" height="1" fill="{rule}"/>')
+    feats = [('Photo', 'one picture becomes calories, protein, carbs and fat'), ('Barcode', 'packaged food in seconds'), ('Voice', 'say what you ate, it finds the foods')]
+    for i, (k, v) in enumerate(feats):
+        yy = y + 44 + i * 40
+        s.append(f'<g class="in" {dl(.25 + i * .08)}>' + T(L, yy, k, 21, ink, 100, 700) + T(L + 130, yy, esc(v), 19, mut) + '</g>')
+    s.append(f'<g class="in" {dl(.55)}>' + M(L, H - 48, 'Live on Google Play', 16, acc, med=True) + arrow(L + width('Live on Google Play', 16, m=True) + 10, H - 60, 11, acc, 1.8) + '</g>')
+    s.append(f'<g class="wipe" {dl(.2)}><image href="{FUDII}" x="{sx}" y="40" width="{sw}" height="{H - 40}" preserveAspectRatio="xMidYMin slice"/></g>')
+    s.append(f'<rect x="{sx}" y="40" width="{sw}" height="{H - 40}" fill="none" stroke="{rule}"/>')
+    OUT['fudii' + sfx] = head(W, H, 'Shipped Füdii to Google Play: an AI food tracker built at TribeFlow AI / ForthLogic AI. Photo, barcode or voice logging turns meals into calories and protein.', bg) + ''.join(s) + '\n</svg>'
 
     # ---------- impact: the one cobalt block ----------
     W, H, L = 1200, 330, 64
