@@ -165,7 +165,7 @@ def build(theme):
     W, H, L = 1200, 530, 64
     sx, sw = W - 64 - 300, 300
     s = [T(L, 100, f'Shipped <tspan fill="{acc}">Füdii</tspan> to Google Play.', 46, ink, 100, 700, cls='in', extra='letter-spacing="-1.2"')]
-    lines = wrap('An AI food tracker, also built at TribeFlow AI / ForthLogic AI. Snap a plate, scan a barcode or say what you ate, and get calories and protein back. A GLP-1 mode is next.', 21, sx - L - 70)
+    lines = wrap('An AI nutrition app, also built at TribeFlow AI / ForthLogic AI. Live on Android, with a GLP-1 mode coming next.', 21, sx - L - 70)
     for j, l in enumerate(lines): s.append(T(L, 150 + j * 31, esc(l), 21, mut, cls='in', extra=dl(.1)))
     y = 150 + len(lines) * 31 + 34
     s.append(f'<rect x="{L}" y="{y}" width="{sx - L - 70}" height="1" fill="{rule}"/>')
