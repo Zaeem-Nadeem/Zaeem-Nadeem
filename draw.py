@@ -1,7 +1,7 @@
 # Draws the profile README cards into img/, a light and a dark version of each, with subset fonts embedded.
 # Run: pip install fonttools brotli pillow && python draw.py
 # Needs in fonts/ (SIL Open Font License, from github.com/google/fonts): Archivo.ttf (variable wdth+wght),
-# PlexMono.ttf, PlexMonoMed.ttf. Needs assets/avatar.jpg (your GitHub avatar). Edit the copy below and rerun.
+# PlexMono.ttf, PlexMonoMed.ttf. Needs assets/linkedin.jpg (your LinkedIn photo). Edit the copy below and rerun.
 import base64, html, io, os, re
 from functools import lru_cache
 from fontTools import subset
@@ -78,8 +78,8 @@ def dl(s): return f'style="animation-delay:{s:.2f}s"'
 
 # ---------- portrait: cobalt duotone, done once with Pillow ----------
 def portrait(w, h):
-    im = Image.open('assets/avatar.jpg').convert('L')
-    im = ImageOps.fit(im, (w * 2, h * 2), centering=(.5, .35))
+    im = Image.open('assets/linkedin.jpg').convert('L')
+    im = ImageOps.fit(im, (w * 2, h * 2), centering=(.5, .2))
     im = ImageOps.autocontrast(im, cutoff=1)
     im = ImageOps.colorize(im, black='#0b1033', mid=PANEL, white='#e9ecff', midpoint=110)
     b = io.BytesIO(); im.save(b, 'JPEG', quality=82, optimize=True)
@@ -98,57 +98,57 @@ def build(theme):
     size = int(name_w / (width('Nadeem.', 1, 125, 800)))  # largest size where the longer line fits
     lh = size * .86
     y1 = 120 + lh
-    sub = wrap('I build AI voice agents, CRM integrations and RAG pipelines that run in production.', 23, 600, wght=400)
+    sub = wrap('I build AI voice agents, CRM integrations and RAG pipelines that run in production.', 25, 610, wght=400)
     ys = y1 + lh + 58
-    s = [M(L, 92, 'Full stack developer at ForthLogic AI', 15, mut, cls='in', extra=dl(.05))]
+    s = [M(L, 92, 'AI engineer and full stack developer', 16, mut, cls='in', extra=dl(.05))]
     for i, (line, y) in enumerate([('Zaeem', y1), ('Nadeem<tspan fill="' + acc + '">.</tspan>', y1 + lh)]):
         s.append(f'<clipPath id="ln{i}"><rect x="0" y="{y - lh * 1.02:.0f}" width="{W - 420}" height="{lh * 1.12:.0f}"/></clipPath>'
                  f'<g clip-path="url(#ln{i})"><g class="rise" {dl(.12 + i * .1)}>{T(L - 6, y, line, size, ink, 125, 800, extra="letter-spacing=\"-2\"")}</g></g>')
     for j, l in enumerate(sub):
-        s.append(T(L, ys + j * 32, esc(l), 23, ink, cls='in', extra=dl(.45)))
-    yo = ys + len(sub) * 32 + 30
-    s.append(f'<g class="in" {dl(.6)}>' + M(L, yo, 'Open to remote, full-time SaaS and AI roles', 15, acc, med=True) +
-             arrow(L + width('Open to remote, full-time SaaS and AI roles', 15, m=True) + 10, yo - 11, 10, acc, 1.8) + '</g>')
+        s.append(T(L, ys + j * 34, esc(l), 25, ink, cls='in', extra=dl(.45)))
+    yo = ys + len(sub) * 34 + 30
+    s.append(f'<g class="in" {dl(.6)}>' + M(L, yo, 'Open to remote, full-time SaaS and AI roles', 16, acc, med=True) +
+             arrow(L + width('Open to remote, full-time SaaS and AI roles', 16, m=True) + 10, yo - 12, 11, acc, 1.8) + '</g>')
     px = W - 420
     s.append(f'<g class="wipe" {dl(.2)}><image href="{PORTRAIT}" x="{px}" y="0" width="420" height="{H}" preserveAspectRatio="xMidYMid slice"/></g>')
     s.append(f'<rect x="{px - 12}" y="0" width="12" height="{H}" fill="{PANEL}"/>')
-    OUT['hero' + sfx] = head(W, H, "Zaeem Nadeem. Full stack developer at ForthLogic AI. I build AI voice agents, CRM integrations and RAG pipelines that run in production. Open to remote roles.", bg) + ''.join(s) + '\n</svg>'
+    OUT['hero' + sfx] = head(W, H, "Zaeem Nadeem. AI engineer and full stack developer. I build AI voice agents, CRM integrations and RAG pipelines that run in production. Open to remote roles.", bg) + ''.join(s) + '\n</svg>'
 
     # ---------- links ----------
-    for key, label in [('portfolio', 'Portfolio'), ('linkedin', 'LinkedIn'), ('email', 'Email')]:
-        lw = width(label, 19, 100, 600)
-        bw = int(lw + 58)
-        OUT[f'link-{key}' + sfx] = head(bw, 52, label, None) + T(0, 30, label, 19, ink, 100, 600) + arrow(lw + 12, 15, 11, acc, 2) + \
+    for key, label, note in [('portfolio', 'Portfolio', ''), ('linkedin', 'LinkedIn', '3.7k followers'), ('email', 'Email', '')]:
+        lw = width(label, 20, 100, 600); nw = width(note, 15, m=True) + 12 if note else 0
+        bw = int(lw + nw + 60)
+        OUT[f'link-{key}' + sfx] = head(bw, 52, f'{label} {note}'.strip(), None) + T(0, 30, label, 20, ink, 100, 600) + \
+            (M(lw + 12, 29, note, 15, mut) if note else '') + arrow(lw + nw + 12, 15, 11, acc, 2) + \
             f'<rect x="0" y="46" width="{bw - 14}" height="2.5" fill="{ink}"/>\n</svg>'
 
     # ---------- chatley ----------
     W, L = 1200, 64
-    s = [T(L, 92, f'Building <tspan fill="{acc}">Chatley.ai</tspan> at ForthLogic AI.', 46, ink, 100, 700, cls='in', extra='letter-spacing="-1.2"')]
-    intro = wrap('AI phone agents that answer business calls around the clock, book the job and route urgent calls to the right person. Since June 2025.', 19, 760)
-    for j, l in enumerate(intro): s.append(T(L, 132 + j * 28, esc(l), 19, mut, cls='in', extra=dl(.1)))
-    top = 132 + len(intro) * 28 + 34
+    s = [T(L, 92, f'Building <tspan fill="{acc}">Chatley.ai</tspan>.', 46, ink, 100, 700, cls='in', extra='letter-spacing="-1.2"')]
+    intro = wrap('Full-time at TribeFlow AI / ForthLogic AI since June 2025. Chatley answers business calls around the clock, books the job and routes urgent calls to the right person.', 21, 860)
+    for j, l in enumerate(intro): s.append(T(L, 134 + j * 31, esc(l), 21, mut, cls='in', extra=dl(.1)))
+    top = 134 + len(intro) * 31 + 30
     s.append(f'<rect x="{L}" y="{top}" width="{W - 2 * L}" height="2.5" fill="{ink}" class="grow" {dl(.2)}/>')
     # flagship on the left
-    s.append(f'<g class="in" {dl(.3)}>' + M(L, top + 44, 'Flagship', 14, acc, med=True) +
-             T(L, top + 96, 'White-label', 44, ink, 112, 800, extra='letter-spacing="-1"') + T(L, top + 142, 'platform', 44, ink, 112, 800, extra='letter-spacing="-1"'))
-    for j, l in enumerate(wrap('Agencies resell Chatley under their own brand, custom domain and prices. One database, many tenants, isolated cleanly.', 17, 420)):
-        s.append(T(L, top + 186 + j * 26, esc(l), 17, mut))
+    s.append(f'<g class="in" {dl(.3)}>' + T(L, top + 70, 'White-label', 44, ink, 112, 800, extra='letter-spacing="-1"') + T(L, top + 118, 'platform', 44, ink, 112, 800, extra='letter-spacing="-1"'))
+    for j, l in enumerate(wrap('Agencies resell Chatley under their own brand, custom domain and prices. One database, many tenants, isolated cleanly.', 19, 440)):
+        s.append(T(L, top + 162 + j * 29, esc(l), 19, mut))
     s.append('</g>')
     # three rows on the right
     rx, rw = 600, W - L - 600
     rows = [('Jobber + Zendesk', 'Agents look up callers and create customers in Jobber mid-call. Finished calls become Zendesk tickets.'),
             ('Call intelligence', 'OpenAI and Gemini features on every call: summaries and insights used by live customers.'),
-            ('Partner program', 'Referral tracking, a commission ledger and the admin tools behind it.')]
+            ('Partner program', 'Referral tracking, a commission ledger and its admin tools.')]
     ry = top
     for i, (t, dsc) in enumerate(rows):
-        g = [T(rx, ry + 42, esc(t), 22, ink, 100, 700)]
-        for j, l in enumerate(wrap(dsc, 16, rw)): g.append(T(rx, ry + 72 + j * 24, esc(l), 16, mut))
-        hgt = 72 + len(wrap(dsc, 16, rw)) * 24
+        g = [T(rx, ry + 42, esc(t), 23, ink, 100, 700)]
+        for j, l in enumerate(wrap(dsc, 18, rw)): g.append(T(rx, ry + 73 + j * 26, esc(l), 18, mut))
+        hgt = 73 + len(wrap(dsc, 18, rw)) * 26
         if i < 2: g.append(f'<rect x="{rx}" y="{ry + hgt + 4}" width="{rw}" height="1" fill="{rule}"/>')
         s.append(f'<g class="in" {dl(.4 + i * .1)}>' + ''.join(g) + '</g>')
         ry += hgt + 4
-    yb = max(ry, top + 186 + 3 * 26) + 44
-    s.append(M(L, yb, 'Also: CI/CD with Jest gates on GitHub Actions, MongoDB Atlas tuning, API performance.', 14, mut, cls='in', extra=dl(.8)))
+    yb = max(ry, top + 162 + 4 * 29) + 46
+    s.append(M(L, yb, 'Also: CI/CD with Jest gates, 90%+ test coverage on critical modules, MongoDB Atlas tuning.', 16, mut, cls='in', extra=dl(.8)))
     H = yb + 46
     OUT['chatley' + sfx] = head(W, H, 'Building Chatley.ai at ForthLogic AI: white-label platform, Jobber and Zendesk integrations, OpenAI and Gemini call intelligence, partner program.', bg) + ''.join(s) + '\n</svg>'
 
@@ -156,9 +156,9 @@ def build(theme):
     W, H, L = 1200, 330, 64
     s = [M(L, 64, 'Measured in production', 15, c['acc_mut'], cls='in')]
     big = [('60', '%', 'shorter deploy cycle', 'CI/CD pipeline with Jest test gates')]
-    small = [('30', '%', 'faster API responses', '15+ Express endpoints'),
-             ('40', '%', 'fewer slow queries', 'MongoDB schemas redesigned'),
-             ('98', '%', 'less video production time', '4 hours down to under 5 min')]
+    small = [('30', '%', 'faster API responses', '15+ endpoints'),
+             ('40', '%', 'fewer slow queries', 'MongoDB redesign'),
+             ('98', '%', 'less video time', '4 hours to under 5 min')]
     n, u, a, b = big[0]
     s.append(f'<g class="in" {dl(.1)}>' + T(L - 8, 250, f'{n}<tspan font-size="96">{u}</tspan>', 210, c['on_acc'], 70, 800, extra='letter-spacing="-6"') +
              T(L, 290, a, 19, c['on_acc'], 100, 600) + '</g>')
@@ -166,7 +166,7 @@ def build(theme):
         x = 460 + i * 232
         s.append(f'<g class="in" {dl(.25 + i * .1)}><rect x="{x - 24}" y="112" width="1" height="190" fill="{c["acc_mut"]}" opacity=".45"/>' +
                  T(x, 200, f'{n}<tspan font-size="48">{u}</tspan>', 96, c['on_acc'], 70, 800, extra='letter-spacing="-3"') +
-                 T(x, 248, esc(a), 18, c['on_acc'], 100, 600) + M(x, 276, esc(b), 12.5, c['acc_mut']) + '</g>')
+                 T(x, 248, esc(a), 18, c['on_acc'], 100, 600) + M(x, 278, esc(b), 14, c['acc_mut']) + '</g>')
     OUT['impact' + sfx] = head(W, H, 'Measured in production: 60% shorter deploy cycle, 30% faster API responses, 40% fewer slow queries, 98% less video production time.', PANEL) + ''.join(s) + '\n</svg>'
 
     # ---------- founder builds ----------
@@ -179,14 +179,14 @@ def build(theme):
     y = 132
     for i, (nm, tag, dsc, stack) in enumerate(items):
         s.append(f'<rect x="{L}" y="{y}" width="{W - 2 * L}" height="{2.5 if i == 0 else 1}" fill="{ink if i == 0 else rule}"/>')
-        g = [T(L - 4, y + 132, nm, 120, ink, 62, 800, extra='letter-spacing="-3"'), M(L, y + 172, 'Private repo, in progress', 13, mut)]
+        g = [T(L - 4, y + 132, nm, 120, ink, 62, 800, extra='letter-spacing="-3"'), M(L, y + 172, 'Private repo, in progress', 14.5, mut)]
         tx, tw_ = 500, W - L - 500
         g.append(T(tx, y + 58, esc(tag), 22, acc, 100, 650))
-        dlines = wrap(dsc, 17, tw_)
-        for j, l in enumerate(dlines): g.append(T(tx, y + 94 + j * 26, esc(l), 17, ink))
-        g.append(M(tx, y + 94 + len(dlines) * 26 + 18, esc(stack), 13, mut))
+        dlines = wrap(dsc, 19, tw_)
+        for j, l in enumerate(dlines): g.append(T(tx, y + 96 + j * 28, esc(l), 19, ink))
+        g.append(M(tx, y + 96 + len(dlines) * 28 + 20, esc(stack), 14.5, mut))
         s.append(f'<g class="in" {dl(.15 + i * .15)}>' + ''.join(g) + '</g>')
-        y += 214
+        y += 236
     H = y + 20
     OUT['founder' + sfx] = head(W, H, 'What I build after hours: Zaamin, multi-tenant SaaS that rescues failed cash-on-delivery orders. Pakka, a sports app for Pakistan run from WhatsApp.', bg) + ''.join(s) + '\n</svg>'
 
@@ -217,9 +217,12 @@ def build(theme):
     y += 56
     s.append(f'<rect x="{L}" y="{y}" width="{W - 2 * L}" height="1" fill="{rule}"/>')
     y += 46
-    s.append(T(L, y, f'Microsoft Certified: Azure Administrator Associate <tspan fill="{acc}" font-weight="700">AZ-104</tspan>   and Azure Fundamentals <tspan fill="{acc}" font-weight="700">AZ-900</tspan>, 2026', 19, ink, cls='in', extra=dl(.6)))
-    H = y + 46
-    OUT['stack' + sfx] = head(W, H, 'Tools I reach for: React, Next.js, TypeScript, Node.js, Express, MongoDB, PostgreSQL, OpenAI Agents SDK, Gemini, RAG, AWS, Azure, Docker, Kubernetes. Azure AZ-104 and AZ-900 certified.', bg) + ''.join(s) + '\n</svg>'
+    certs = [('AZ-104', 'Azure Administrator Associate'), ('AZ-900', 'Azure Fundamentals'), ('Redis', 'Associate Cloud Operator'), ('Aspire', 'Leaders Program, Cohort 4')]
+    for i, (code, what) in enumerate(certs):
+        cx = L + i * 268
+        s.append(f'<g class="in" {dl(.6 + i * .06)}>' + T(cx, y, code, 30, acc, 100, 800, extra='letter-spacing="-.6"') + T(cx, y + 30, esc(what), 16, mut) + '</g>')
+    H = y + 62
+    OUT['stack' + sfx] = head(W, H, 'Tools I reach for: React, Next.js, TypeScript, Node.js, Express, MongoDB, PostgreSQL, OpenAI Agents SDK, Gemini, RAG, AWS, Azure, Docker, Kubernetes. Certified Azure Administrator Associate (AZ-104), Azure Fundamentals (AZ-900), Redis Associate Cloud Operator; Aspire Leaders Program.', bg) + ''.join(s) + '\n</svg>'
 
 for th in THEMES: build(th)
 

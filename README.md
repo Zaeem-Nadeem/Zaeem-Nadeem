@@ -14,4 +14,4 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="img/stack-dark.svg"><img src="img/stack.svg" width="100%" alt="Tools I reach for, plus Azure AZ-104 and AZ-900 certifications."></picture>
 
-<sub>Most of my work lives in private repos at ForthLogic. Cards drawn by <code>draw.py</code>.</sub>
+<sub>Most of my work lives in private repos at TribeFlow AI / ForthLogic AI. Cards drawn by <code>draw.py</code>.</sub>
