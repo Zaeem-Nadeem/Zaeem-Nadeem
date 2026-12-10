@@ -150,7 +150,7 @@ def build(theme):
     yb = max(ry, top + 162 + 4 * 29) + 46
     s.append(M(L, yb, 'Also: CI/CD with Jest gates, 90%+ test coverage on critical modules, MongoDB Atlas tuning.', 16, mut, cls='in', extra=dl(.8)))
     H = yb + 46
-    OUT['chatley' + sfx] = head(W, H, 'Building Chatley.ai at ForthLogic AI: white-label platform, Jobber and Zendesk integrations, OpenAI and Gemini call intelligence, partner program.', bg) + ''.join(s) + '\n</svg>'
+    OUT['chatley' + sfx] = head(W, H, 'Building Chatley.ai at TribeFlow AI / ForthLogic AI: white-label platform, Jobber and Zendesk integrations, OpenAI and Gemini call intelligence, partner program.', bg) + ''.join(s) + '\n</svg>'
 
     # ---------- impact: the one cobalt block ----------
     W, H, L = 1200, 330, 64
