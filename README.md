@@ -3,7 +3,7 @@
 <p>
   <a href="https://zaeemforge-chi.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="img/link-portfolio-dark.svg"><img src="img/link-portfolio.svg" height="44" alt="Portfolio"></picture></a>
   <a href="https://www.linkedin.com/in/zaeem-nadeem/"><picture><source media="(prefers-color-scheme: dark)" srcset="img/link-linkedin-dark.svg"><img src="img/link-linkedin.svg" height="44" alt="LinkedIn"></picture></a>
-  <a href="mailto:zaeemnadeem2020@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="img/link-email-dark.svg"><img src="img/link-email.svg" height="44" alt="Email"></picture></a>
+  <a href="mailto:zaeemnadeem82@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="img/link-email-dark.svg"><img src="img/link-email.svg" height="44" alt="Email"></picture></a>
 </p>
 
 <a href="https://www.chatley.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="img/chatley-dark.svg"><img src="img/chatley.svg" width="100%" alt="Building Chatley.ai at TribeFlow AI / ForthLogic AI: white-label platform, Jobber and Zendesk integrations, OpenAI and Gemini call intelligence, partner program."></picture></a>
