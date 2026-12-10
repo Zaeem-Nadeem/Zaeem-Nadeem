@@ -1,20 +1,17 @@
-<a href="https://zaeemforge-chi.vercel.app/"><img src="img/hero.svg" width="100%" alt="Hi, I'm Zaeem. Full stack developer. I ship AI agents and RAG pipelines to production."></a>
+<a href="https://zaeemforge-chi.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="img/hero-dark.svg"><img src="img/hero.svg" width="100%" alt="Zaeem Nadeem. Full stack developer at ForthLogic AI. I build AI voice agents, CRM integrations and RAG pipelines that run in production. Open to remote roles."></picture></a>
 
-<p align="center">
-  <a href="https://zaeemforge-chi.vercel.app/"><img src="img/btn-portfolio.svg" height="40" alt="Portfolio"></a>
-  <a href="https://www.linkedin.com/in/zaeem-nadeem/"><img src="img/btn-linkedin.svg" height="40" alt="LinkedIn"></a>
-  <a href="mailto:zaeemnadeem2020@gmail.com"><img src="img/btn-email.svg" height="40" alt="Email"></a>
-  <a href="https://github.com/Zaeem-Nadeem?tab=repositories"><img src="img/btn-repos.svg" height="40" alt="Repositories"></a>
+<p>
+  <a href="https://zaeemforge-chi.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="img/link-portfolio-dark.svg"><img src="img/link-portfolio.svg" height="44" alt="Portfolio"></picture></a>
+  <a href="https://www.linkedin.com/in/zaeem-nadeem/"><picture><source media="(prefers-color-scheme: dark)" srcset="img/link-linkedin-dark.svg"><img src="img/link-linkedin.svg" height="44" alt="LinkedIn"></picture></a>
+  <a href="mailto:zaeemnadeem2020@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="img/link-email-dark.svg"><img src="img/link-email.svg" height="44" alt="Email"></picture></a>
 </p>
 
-<a href="https://www.chatley.ai"><img src="img/chatley.svg" width="100%" alt="Now at ForthLogic AI building Chatley.ai: white-label reseller system, Jobber and Zendesk integrations, OpenAI and Gemini call intelligence, affiliate and partner program."></a>
+<a href="https://www.chatley.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="img/chatley-dark.svg"><img src="img/chatley.svg" width="100%" alt="Building Chatley.ai at ForthLogic AI: white-label platform, Jobber and Zendesk integrations, OpenAI and Gemini call intelligence, partner program."></picture></a>
 
-<img src="img/impact.svg" width="100%" alt="Shipped impact: 60% shorter deploy cycle, 30% faster API responses, 40% fewer slow MongoDB queries, 98% less video production time.">
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/impact-dark.svg"><img src="img/impact.svg" width="100%" alt="Measured in production: 60% shorter deploy cycle, 30% faster API responses, 40% fewer slow queries, 98% less video production time."></picture>
 
-<img src="img/founder.svg" width="100%" alt="Founder builds, private: Zaamin, order rescue SaaS over WhatsApp and AI voice calls. Pakka, a sports app for Pakistan.">
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/founder-dark.svg"><img src="img/founder.svg" width="100%" alt="What I build after hours: Zaamin and Pakka, private repos in progress."></picture>
 
-<img src="img/agent.svg" width="100%" alt="Agent run introducing Zaeem: full stack developer at ForthLogic AI building Chatley.ai, looking for a remote full-time SaaS or AI role.">
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/stack-dark.svg"><img src="img/stack.svg" width="100%" alt="Tools I reach for, plus Azure AZ-104 and AZ-900 certifications."></picture>
 
-<img src="img/stack.svg" width="100%" alt="Stack and certifications">
-
-<p align="center"><sub>Cards drawn with <code>draw.py</code> · most of my work lives in private repos at ForthLogic · <a href="https://zaeemforge-chi.vercel.app/">portfolio</a></sub></p>
+<sub>Most of my work lives in private repos at ForthLogic. Cards drawn by <code>draw.py</code>.</sub>
