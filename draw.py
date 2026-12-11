@@ -1,13 +1,12 @@
 # Draws the profile README cards into img/, a light and a dark version of each, with subset fonts embedded.
-# Run: pip install fonttools brotli pillow && python draw.py
+# Run: pip install fonttools brotli && python draw.py
 # Needs in fonts/ (SIL Open Font License, from github.com/google/fonts): Archivo.ttf (variable wdth+wght),
-# PlexMono.ttf, PlexMonoMed.ttf. Needs assets/linkedin.jpg (your LinkedIn photo). Edit the copy below and rerun.
+# PlexMono.ttf, PlexMonoMed.ttf. Edit the copy below and rerun.
 import base64, html, io, os, re
 from functools import lru_cache
 from fontTools import subset
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
-from PIL import Image, ImageOps
 
 THEMES = {
     'light': dict(bg='#f2f3f0', ink='#121417', mut='#5b6068', rule='#c8cbd0', acc='#2340f5', on_acc='#f2f3f0', acc_mut='#c9d1ff'),
@@ -76,43 +75,26 @@ def head(w, h, label, bg, css=''):
 
 def dl(s): return f'style="animation-delay:{s:.2f}s"'
 
-# ---------- portrait: cobalt duotone, done once with Pillow ----------
-def portrait(w, h):
-    im = Image.open('assets/linkedin.jpg').convert('L')
-    im = ImageOps.fit(im, (w * 2, h * 2), centering=(.5, .2))
-    im = ImageOps.autocontrast(im, cutoff=1)
-    im = ImageOps.colorize(im, black='#0b1033', mid=PANEL, white='#e9ecff', midpoint=110)
-    b = io.BytesIO(); im.save(b, 'JPEG', quality=82, optimize=True)
-    return 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode()
-
-PORTRAIT = portrait(420, 560)
-
 OUT = {}
 
 def build(theme):
     c = THEMES[theme]; bg, ink, mut, rule, acc = c['bg'], c['ink'], c['mut'], c['rule'], c['acc']
     sfx = '' if theme == 'light' else '-dark'
 
-    # ---------- hero ----------
-    W, H, L = 1200, 560, 64
-    name_w = 640
-    size = int(name_w / (width('Nadeem.', 1, 125, 800)))  # largest size where the longer line fits
-    lh = size * .86
-    y1 = 120 + lh
-    sub = wrap('I turn “add AI to the product” into systems that hold up in production.', 25, 600, wght=400)
-    ys = y1 + lh + 58
-    s = [M(L, 92, 'AI engineer and full stack developer', 16, mut, cls='in', extra=dl(.05))]
-    for i, (line, y) in enumerate([('Zaeem', y1), ('Nadeem<tspan fill="' + acc + '">.</tspan>', y1 + lh)]):
-        s.append(f'<clipPath id="ln{i}"><rect x="0" y="{y - lh * 1.02:.0f}" width="{W - 420}" height="{lh * 1.12:.0f}"/></clipPath>'
-                 f'<g clip-path="url(#ln{i})"><g class="rise" {dl(.12 + i * .1)}>{T(L - 6, y, line, size, ink, 125, 800, extra="letter-spacing=\"-2\"")}</g></g>')
-    for j, l in enumerate(sub):
-        s.append(T(L, ys + j * 34, esc(l), 25, ink, cls='in', extra=dl(.45)))
-    yo = ys + len(sub) * 34 + 30
-    s.append(f'<g class="in" {dl(.6)}>' + M(L, yo, 'Open to remote, full-time SaaS and AI roles', 16, acc, med=True) +
-             arrow(L + width('Open to remote, full-time SaaS and AI roles', 16, m=True) + 10, yo - 12, 11, acc, 1.8) + '</g>')
-    px = W - 420
-    s.append(f'<g class="wipe" {dl(.2)}><image href="{PORTRAIT}" x="{px}" y="0" width="420" height="{H}" preserveAspectRatio="xMidYMid slice"/></g>')
-    s.append(f'<rect x="{px - 12}" y="0" width="12" height="{H}" fill="{PANEL}"/>')
+    # ---------- hero: pure type; the photo already sits beside it as the GitHub avatar ----------
+    W, L = 1200, 64
+    size = int((W - 2 * L) / width('Zaeem Nadeem.', 1, 125, 800))  # one line, full width
+    y1 = 110 + size * .78
+    s = [M(L, 84, 'AI engineer and full stack developer', 16, mut, cls='in', extra=dl(.05)),
+         f'<clipPath id="ln0"><rect x="0" y="{y1 - size * .9:.0f}" width="{W}" height="{size * 1.1:.0f}"/></clipPath>'
+         f'<g clip-path="url(#ln0)"><g class="rise" {dl(.12)}>' + T(L - 4, y1, f'Zaeem Nadeem<tspan fill="{acc}">.</tspan>', size, ink, 125, 800, extra='letter-spacing="-2"') + '</g></g>']
+    ys = y1 + 62
+    for j, l in enumerate(wrap('I turn “add AI to the product” into systems that hold up in production.', 28, W - 2 * L)):
+        s.append(T(L, ys + j * 38, esc(l), 28, ink, cls='in', extra=dl(.35))); yl = ys + j * 38
+    yo = yl + 52
+    s.append(f'<g class="in" {dl(.5)}>' + M(L, yo, 'Open to remote, full-time SaaS and AI roles', 17, acc, med=True) +
+             arrow(L + width('Open to remote, full-time SaaS and AI roles', 17, m=True) + 10, yo - 13, 12, acc, 1.9) + '</g>')
+    H = yo + 56
     OUT['hero' + sfx] = head(W, H, "Zaeem Nadeem. AI engineer and full stack developer. I turn add AI to the product into systems that hold up in production. Open to remote roles.", bg) + ''.join(s) + '\n</svg>'
 
     # ---------- links ----------
