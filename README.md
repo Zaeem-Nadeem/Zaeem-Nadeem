@@ -10,7 +10,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="img/work-dark.svg"><img src="img/work.svg" width="100%" alt="What I've built at work at TribeFlow AI / ForthLogic AI: white-label multi-tenant platform, Jobber and Zendesk integrations, call intelligence, CI/CD with Jest gates, features for Füdii."></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="img/impact-dark.svg"><img src="img/impact.svg" width="100%" alt="Measured in production: 60% shorter deploy cycle, 30% faster API responses, 40% fewer slow queries, 98% less video production time."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/numbers-dark.svg"><img src="img/numbers.svg" width="100%" alt="Measured in production: 60% shorter deploy cycle, 30% faster API responses, 40% fewer slow queries, 98% less video production time, 3.7K LinkedIn followers."></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="img/founder-dark.svg"><img src="img/founder.svg" width="100%" alt="What I build on my own: Zaamin and Pakka, plus a public RAG handbook generator and FitViz."></picture>
 
