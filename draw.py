@@ -87,14 +87,6 @@ def portrait(w, h):
 
 PORTRAIT = portrait(420, 560)
 
-def screenshot(path, w, crop_h):
-    im = Image.open(path).convert('RGB')
-    im = im.crop((0, 0, im.width, int(im.width * crop_h / w)))
-    im = im.resize((w * 2, crop_h * 2), Image.LANCZOS)
-    b = io.BytesIO(); im.save(b, 'JPEG', quality=85, optimize=True)
-    return 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode()
-
-FUDII = screenshot('assets/fudii-home.webp', 300, 490)  # real app screen from fudii.ai
 OUT = {}
 
 def build(theme):
@@ -107,7 +99,7 @@ def build(theme):
     size = int(name_w / (width('Nadeem.', 1, 125, 800)))  # largest size where the longer line fits
     lh = size * .86
     y1 = 120 + lh
-    sub = wrap('I build AI voice agents, CRM integrations and RAG pipelines that run in production.', 25, 610, wght=400)
+    sub = wrap('I turn “add AI to the product” into systems that hold up in production.', 25, 600, wght=400)
     ys = y1 + lh + 58
     s = [M(L, 92, 'AI engineer and full stack developer', 16, mut, cls='in', extra=dl(.05))]
     for i, (line, y) in enumerate([('Zaeem', y1), ('Nadeem<tspan fill="' + acc + '">.</tspan>', y1 + lh)]):
@@ -121,7 +113,7 @@ def build(theme):
     px = W - 420
     s.append(f'<g class="wipe" {dl(.2)}><image href="{PORTRAIT}" x="{px}" y="0" width="420" height="{H}" preserveAspectRatio="xMidYMid slice"/></g>')
     s.append(f'<rect x="{px - 12}" y="0" width="12" height="{H}" fill="{PANEL}"/>')
-    OUT['hero' + sfx] = head(W, H, "Zaeem Nadeem. AI engineer and full stack developer. I build AI voice agents, CRM integrations and RAG pipelines that run in production. Open to remote roles.", bg) + ''.join(s) + '\n</svg>'
+    OUT['hero' + sfx] = head(W, H, "Zaeem Nadeem. AI engineer and full stack developer. I turn add AI to the product into systems that hold up in production. Open to remote roles.", bg) + ''.join(s) + '\n</svg>'
 
     # ---------- links ----------
     for key, label, note in [('portfolio', 'Portfolio', ''), ('linkedin', 'LinkedIn', '3.7k followers'), ('email', 'Email', '')]:
@@ -131,52 +123,49 @@ def build(theme):
             (M(lw + 12, 29, note, 15, mut) if note else '') + arrow(lw + nw + 12, 15, 11, acc, 2) + \
             f'<rect x="0" y="46" width="{bw - 14}" height="2.5" fill="{ink}"/>\n</svg>'
 
-    # ---------- chatley ----------
+    # ---------- how I work: his principles, each backed by his own story ----------
     W, L = 1200, 64
-    s = [T(L, 92, f'Building <tspan fill="{acc}">Chatley.ai</tspan>.', 46, ink, 100, 700, cls='in', extra='letter-spacing="-1.2"')]
-    intro = wrap('Full-time at TribeFlow AI / ForthLogic AI since June 2025. Chatley answers business calls around the clock, books the job and routes urgent calls to the right person.', 21, 860)
-    for j, l in enumerate(intro): s.append(T(L, 134 + j * 31, esc(l), 21, mut, cls='in', extra=dl(.1)))
-    top = 134 + len(intro) * 31 + 30
-    s.append(f'<rect x="{L}" y="{top}" width="{W - 2 * L}" height="2.5" fill="{ink}" class="grow" {dl(.2)}/>')
-    # flagship on the left
-    s.append(f'<g class="in" {dl(.3)}>' + T(L, top + 70, 'White-label', 44, ink, 112, 800, extra='letter-spacing="-1"') + T(L, top + 118, 'platform', 44, ink, 112, 800, extra='letter-spacing="-1"'))
-    for j, l in enumerate(wrap('Agencies resell Chatley under their own brand, custom domain and prices. One database, many tenants, isolated cleanly.', 19, 440)):
-        s.append(T(L, top + 162 + j * 29, esc(l), 19, mut))
-    s.append('</g>')
-    # three rows on the right
-    rx, rw = 600, W - L - 600
-    rows = [('Jobber + Zendesk', 'Agents look up callers and create customers in Jobber mid-call. Finished calls become Zendesk tickets.'),
-            ('Call intelligence', 'OpenAI and Gemini features on every call: summaries and insights used by live customers.'),
-            ('Partner program', 'Referral tracking, a commission ledger and its admin tools.')]
-    ry = top
-    for i, (t, dsc) in enumerate(rows):
-        g = [T(rx, ry + 42, esc(t), 23, ink, 100, 700)]
-        for j, l in enumerate(wrap(dsc, 18, rw)): g.append(T(rx, ry + 73 + j * 26, esc(l), 18, mut))
-        hgt = 73 + len(wrap(dsc, 18, rw)) * 26
-        if i < 2: g.append(f'<rect x="{rx}" y="{ry + hgt + 4}" width="{rw}" height="1" fill="{rule}"/>')
-        s.append(f'<g class="in" {dl(.4 + i * .1)}>' + ''.join(g) + '</g>')
-        ry += hgt + 4
-    yb = max(ry, top + 162 + 4 * 29) + 46
-    s.append(M(L, yb, 'Also: CI/CD with Jest gates, 90%+ test coverage on critical modules, MongoDB Atlas tuning.', 16, mut, cls='in', extra=dl(.8)))
-    H = yb + 46
-    OUT['chatley' + sfx] = head(W, H, 'Building Chatley.ai at TribeFlow AI / ForthLogic AI: white-label platform, Jobber and Zendesk integrations, OpenAI and Gemini call intelligence, partner program.', bg) + ''.join(s) + '\n</svg>'
+    s = [T(L, 92, 'How I work.', 46, ink, 100, 700, cls='in', extra='letter-spacing="-1.2"')]
+    rules = [('I break things on purpose until I know why they fail.', 'That is how a 45% score on a networking mock exam turned into a passed AZ-104.'),
+             ('The boring parts are what keep AI working.', 'Query tuning, tests and CI/CD are why my features survive production, not just the demo.'),
+             ('When something breaks, I fix it one small change at a time.', 'No big rewrites. It is how I got nine Google Playground games running, error by error.')]
+    y = 132
+    for i, (st, proof) in enumerate(rules):
+        s.append(f'<rect x="{L}" y="{y}" width="{W - 2 * L}" height="{2.5 if i == 0 else 1}" fill="{ink if i == 0 else rule}"/>')
+        g, yy = [], y + 58
+        for l in wrap(st, 34, W - 2 * L, wdth=100, wght=700):
+            g.append(T(L, yy, esc(l), 34, ink, 100, 700, extra='letter-spacing="-.8"')); yy += 42
+        for l in wrap(proof, 19, W - 2 * L):
+            g.append(T(L, yy + 4, esc(l), 19, mut)); yy += 28
+        s.append(f'<g class="in" {dl(.12 + i * .12)}>' + ''.join(g) + '</g>')
+        y = yy + 30
+    H = y + 14
+    OUT['how' + sfx] = head(W, H, 'How I work: I break things on purpose until I know why they fail. The boring parts, query tuning, tests and CI/CD, are what keep AI working. When something breaks, I fix it one small change at a time.', bg) + ''.join(s) + '\n</svg>'
 
-    # ---------- Füdii: second shipped product, real app screenshot on the right ----------
-    W, H, L = 1200, 530, 64
-    sx, sw = W - 64 - 300, 300
-    s = [T(L, 100, f'Shipped <tspan fill="{acc}">Füdii</tspan> to Google Play.', 46, ink, 100, 700, cls='in', extra='letter-spacing="-1.2"')]
-    lines = wrap('An AI nutrition app, also built at TribeFlow AI / ForthLogic AI. Live on Android, with a GLP-1 mode coming next.', 21, sx - L - 70)
-    for j, l in enumerate(lines): s.append(T(L, 150 + j * 31, esc(l), 21, mut, cls='in', extra=dl(.1)))
-    y = 150 + len(lines) * 31 + 34
-    s.append(f'<rect x="{L}" y="{y}" width="{sx - L - 70}" height="1" fill="{rule}"/>')
-    feats = [('Photo', 'one picture becomes calories, protein, carbs and fat'), ('Barcode', 'packaged food in seconds'), ('Voice', 'say what you ate, it finds the foods')]
-    for i, (k, v) in enumerate(feats):
-        yy = y + 44 + i * 40
-        s.append(f'<g class="in" {dl(.25 + i * .08)}>' + T(L, yy, k, 21, ink, 100, 700) + T(L + 130, yy, esc(v), 19, mut) + '</g>')
-    s.append(f'<g class="in" {dl(.55)}>' + M(L, H - 48, 'Live on Google Play', 16, acc, med=True) + arrow(L + width('Live on Google Play', 16, m=True) + 10, H - 60, 11, acc, 1.8) + '</g>')
-    s.append(f'<g class="wipe" {dl(.2)}><image href="{FUDII}" x="{sx}" y="40" width="{sw}" height="{H - 40}" preserveAspectRatio="xMidYMin slice"/></g>')
-    s.append(f'<rect x="{sx}" y="40" width="{sw}" height="{H - 40}" fill="none" stroke="{rule}"/>')
-    OUT['fudii' + sfx] = head(W, H, 'Shipped Füdii to Google Play: an AI food tracker built at TribeFlow AI / ForthLogic AI. Photo, barcode or voice logging turns meals into calories and protein.', bg) + ''.join(s) + '\n</svg>'
+    # ---------- work: what HE built, product only as a small label ----------
+    W, L = 1200, 64
+    s = [T(L, 92, "What I've built at work.", 46, ink, 100, 700, cls='in', extra='letter-spacing="-1.2"')]
+    intro = wrap('Full stack developer at TribeFlow AI / ForthLogic AI since June 2025, mostly on Chatley.ai, a platform for AI phone agents.', 20, 900)
+    for j, l in enumerate(intro): s.append(T(L, 132 + j * 30, esc(l), 20, mut, cls='in', extra=dl(.08)))
+    rows = [('A white-label, multi-tenant platform', 'Agencies resell the product under their own brand and domain, all from one database.', 'Chatley.ai'),
+            ('Jobber and Zendesk integrations', 'OAuth, webhooks and mid-call lookups, so voice agents act on real customer data.', 'Chatley.ai'),
+            ('Call intelligence on OpenAI and Gemini', 'Summaries and insights on every call, used by live customers.', 'Chatley.ai'),
+            ('A CI/CD pipeline with Jest gates', 'Replaced manual releases, with 90%+ test coverage on critical modules.', 'TribeFlow AI'),
+            ('Features for Füdii', 'An AI food tracker, now live on Google Play.', 'Füdii')]
+    y = 132 + len(intro) * 30 + 28
+    tx, tw1, dx, dw = L, 380, 470, 520
+    for i, (t, dsc, ctx) in enumerate(rows):
+        s.append(f'<rect x="{L}" y="{y}" width="{W - 2 * L}" height="{2.5 if i == 0 else 1}" fill="{ink if i == 0 else rule}"/>')
+        tl, dlns = wrap(t, 21, tw1, wght=700), wrap(dsc, 18, dw)
+        g = [T(tx, y + 40 + j * 28, esc(l), 21, ink, 100, 700) for j, l in enumerate(tl)]
+        g += [T(dx, y + 40 + j * 27, esc(l), 18, mut) for j, l in enumerate(dlns)]
+        g.append(M(W - L, y + 40, esc(ctx), 14.5, acc, med=True, anchor='end'))
+        s.append(f'<g class="in" {dl(.15 + i * .08)}>' + ''.join(g) + '</g>')
+        y += 40 + max(len(tl) * 28, len(dlns) * 27) + 14
+    y += 34
+    s.append(M(L, y, 'Most of this code is private, so the numbers below are where it shows.', 15, mut, cls='in', extra=dl(.6)))
+    H = y + 40
+    OUT['work' + sfx] = head(W, H, "What I've built at work, at TribeFlow AI / ForthLogic AI since June 2025: a white-label multi-tenant platform, Jobber and Zendesk integrations, OpenAI and Gemini call intelligence, a CI/CD pipeline with Jest gates, and features for Füdii.", bg) + ''.join(s) + '\n</svg>'
 
     # ---------- impact: the one cobalt block ----------
     W, H, L = 1200, 330, 64
@@ -197,7 +186,7 @@ def build(theme):
 
     # ---------- founder builds ----------
     W, L = 1200, 64
-    s = [T(L, 92, 'What I build after hours.', 46, ink, 100, 700, cls='in', extra='letter-spacing="-1.2"')]
+    s = [T(L, 92, 'What I build on my own.', 46, ink, 100, 700, cls='in', extra='letter-spacing="-1.2"')]
     items = [('Zaamin', 'Every order, guaranteed to the door.', 'Multi-tenant SaaS that rescues failed cash-on-delivery orders over WhatsApp, AI voice calls and SMS, then books the fix with the courier.',
               'TypeScript monorepo / Postgres / Redis / Python voice agent / AWS'),
              ('Pakka', 'Your weekly game happens, and nobody fronts the money.', 'Sports app for Pakistan. Captains run a weekly game, players tap in or out from a WhatsApp link, subs fill the gaps and venues get a booking desk.',
@@ -213,8 +202,9 @@ def build(theme):
         g.append(M(tx, y + 96 + len(dlines) * 28 + 20, esc(stack), 14.5, mut))
         s.append(f'<g class="in" {dl(.15 + i * .15)}>' + ''.join(g) + '</g>')
         y += 236
-    H = y + 20
-    OUT['founder' + sfx] = head(W, H, 'What I build after hours: Zaamin, multi-tenant SaaS that rescues failed cash-on-delivery orders. Pakka, a sports app for Pakistan run from WhatsApp.', bg) + ''.join(s) + '\n</svg>'
+    s.append(M(L, y + 30, 'Public and pinned below: a RAG handbook generator and FitViz, an AR try-on that runs in the browser.', 15, mut, cls='in', extra=dl(.5)))
+    H = y + 70
+    OUT['founder' + sfx] = head(W, H, 'What I build on my own: Zaamin, multi-tenant SaaS that rescues failed cash-on-delivery orders. Pakka, a sports app for Pakistan run from WhatsApp.', bg) + ''.join(s) + '\n</svg>'
 
     # ---------- stack: one typographic block ----------
     W, L = 1200, 64
